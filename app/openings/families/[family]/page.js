@@ -1,0 +1,12 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import ContentShell from '@/components/ContentShell';
+import { OPENING_FAMILIES, OPENING_STUDIES } from '@/lib/openingLibrary';
+export const dynamicParams = false;
+export function generateStaticParams() { return OPENING_FAMILIES.map(item => ({ family: item.id })); }
+export async function generateMetadata({ params }) { const { family } = await params; const item = OPENING_FAMILIES.find(row => row.id === family); if (!item) return {}; return { title: `${item.title}: plans and five practice lines | ChessNexa`, description: item.introduction.slice(0, 155), alternates: { canonical: `/openings/families/${family}` } }; }
+export default async function Family({ params }) {
+  const { family } = await params; const item = OPENING_FAMILIES.find(row => row.id === family); if (!item) notFound();
+  const studies = OPENING_STUDIES.filter(row => row.familyId === family);
+  return <ContentShell><nav aria-label="Breadcrumb"><Link href="/openings">Opening library</Link> / {item.title}</nav><h1>{item.title}: understand the plan</h1><p className="content-lead">{item.introduction}</p><h2>Two plans to investigate</h2>{item.plans.map(plan => <p key={plan}>{plan}</p>)}<h2>A decision to check carefully</h2><p>{item.caution}</p><h2>Practice assignment</h2><p>{item.task}</p><p><strong>Explain before moving:</strong> {item.question}</p><h2>Five reference positions</h2><p>These studies follow different named lines. Compare the pawn structures and piece placement rather than assuming that a familiar opening name guarantees the same plan.</p><div className="lesson-grid">{studies.map(study => <Link className="lesson-card" key={study.slug} href={`/openings/${study.slug}`}><span className="eyebrow">{study.eco}</span><h3>{study.name}</h3><p>{study.pgn}</p><span>Replay and practise →</span></Link>)}</div><h2>Take the idea into a game</h2><p>Play an untimed game and watch for the central decision described above. Afterwards, compare your actual move order with one study. If your opponent chose another move, analyse that position rather than forcing the memorised sequence.</p><p><Link href={`/learn/${item.guide}`}>Practise a related chess skill</Link> · <Link href="/analysis">Open Analysis</Link> · <Link href="/openings">Compare another opening family</Link></p><p className="muted">Names and reference moves: Lichess CC0 opening catalogue. Guidance and practice tasks: ChessNexa. Lines are examples, not engine recommendations.</p></ContentShell>;
+}

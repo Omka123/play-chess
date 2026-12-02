@@ -1,8 +1,8 @@
-import { LESSONS } from "@/lib/lessons";
+import { PUBLIC_ROUTES } from "@/lib/publicRoutes";
 import { siteUrl } from "@/lib/site";
 export default function sitemap() {
   const base = siteUrl();
   if (!base) return [];
-  return ["", "/learn", "/learn/start-here", "/training", "/analysis", "/about", "/editorial", "/contact", "/advertise", "/privacy", "/terms", ...LESSONS.map((lesson) => `/learn/${lesson.slug}`)]
+  return PUBLIC_ROUTES
     .map((path) => ({ url: `${base}${path}` }));
 }

@@ -15,6 +15,7 @@ await import("./users.mjs");
 await import("./redisRooms.mjs");
 await import("./friendSession.mjs");
 await import("./lessons.mjs");
+await import("./openingLibrary.mjs");
 await import("./boardMotion.mjs");
 await import("./review.mjs");
 await import("./history.mjs");

@@ -887,6 +887,19 @@ main.match-layout { max-width:1120px; grid-template-columns:minmax(0,500px) 300p
 @media(max-width:959px) { .adsterra-home-ads { display:block; } .adsterra-vertical { display:none; } }
 
 .study-path-intro { margin:24px 0; padding:20px; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
+.opening-tool { display:grid; grid-template-columns:minmax(0,1fr) minmax(250px,.8fr); gap:24px; margin:28px 0; align-items:start; }
+.opening-board { width:100%; max-width:560px; min-width:0; }
+.opening-controls { min-width:0; padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:8px; }
+.opening-buttons { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+.opening-buttons button { padding:10px 12px; min-height:44px; white-space:normal; }
+.opening-controls textarea { display:block; width:100%; margin-top:8px; padding:10px; resize:vertical; overflow-wrap:anywhere; font:inherit; box-sizing:border-box; }
+.opening-line { padding:16px; border-left:4px solid var(--accent); background:var(--surface); line-height:1.8; }
+.opening-annotations li { padding:10px 0; border-bottom:1px solid var(--line); }
+.opening-annotations p { margin:6px 0; }
+.opening-pgn { white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; }
+.lesson-card ul { padding-left:20px; }
+.lesson-card li { margin:10px 0; line-height:1.6; }
+@media(max-width:760px) { .opening-tool { grid-template-columns:minmax(0,1fr); gap:16px; } .opening-board { margin:auto; } .opening-controls { padding:14px; } }
 .study-path-session { margin:32px 0; padding-top:24px; border-top:1px solid var(--line); scroll-margin-top:20px; }
 .study-path-answer { padding:14px; background:var(--surface); border:1px solid var(--line); border-radius:8px; margin:18px 0; }
 .study-path-answer summary { cursor:pointer; font-weight:600; line-height:1.6; }
